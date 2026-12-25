@@ -1,5 +1,5 @@
-numpy
-pandas
-scikit-learn
-xgboost
-matplotlib
+numpy<3
+pandas<4
+scikit-learn<2
+xgboost<4
+matplotlib<4
