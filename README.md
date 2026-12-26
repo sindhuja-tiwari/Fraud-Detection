@@ -37,7 +37,7 @@ the last decimals.
    textbook 10 / 510).
 5. **Fair comparison.** Every model gets its own threshold chosen on validation data.
 
-![Analysis](docs/fraud_detection_analysis.png)
+![Analysis](fraud_detection_analysis.png)
 
 ## Results (test set: 100,000 transactions, 207 frauds)
 
