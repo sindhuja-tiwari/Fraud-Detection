@@ -1,0 +1,45 @@
+
+name: Fraud Detection CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test Fraud Detection Pipeline
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest
+
+      - name: Run Automated Tests
+        run: pytest -q
+
+      - name: Run Quick Pipeline Smoke Test
+        run: |
+          python fraud_detection.py \
+            --quick \
+            --n-samples 30000 \
+            --no-plots \
+            --out-dir /tmp/fraud-ci-artifacts
