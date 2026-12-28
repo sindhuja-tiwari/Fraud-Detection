@@ -1,5 +1,7 @@
 # Fraud detection on synthetic card transactions
 
+[![CI](https://github.com/sindhuja-tiwari/Fraud-Detection/actions/workflows/ci.yml/badge.svg)](https://github.com/sindhuja-tiwari/Fraud-Detection/actions/workflows/ci.yml)
+
 A complete fraud-detection pipeline: data generation, a time-ordered split, a three-model ensemble
 compared against a logistic regression baseline, a decision threshold chosen by expected cost, an
 evaluation with confidence intervals, and a single-transaction scoring function with a measured
